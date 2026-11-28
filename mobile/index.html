@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="聞き流し">
+<meta name="theme-color" content="#14161a">
+<title>聞き流し</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>聞き流し</h1>
+  <nav>
+    <button data-tab="play" class="on">Listen</button>
+    <button data-tab="words">Words</button>
+    <button data-tab="library">Playlists</button>
+  </nav>
+</header>
+
+<main>
+  <!-- Listen -->
+  <section id="tab-play" class="tab on">
+    <div id="empty" class="hint">
+      <p>No playlist yet.</p>
+      <p>Go to <b>Playlists</b> and tap <b>Import</b>. Pick the <b>.mp3</b> and the <b>.json</b> with the same name from OneDrive › Kikinageshi › exports.</p>
+    </div>
+    <div id="player" hidden>
+      <p id="pl-name" class="muted"></p>
+      <div id="card">
+        <p id="c-deck" class="muted small"></p>
+        <p id="c-word" class="word"></p>
+        <p id="c-reading" class="reading"></p>
+        <p id="c-meaning" class="meaning"></p>
+        <p id="c-sentence" class="sentence"></p>
+        <p id="c-pos" class="muted small"></p>
+      </div>
+      <div id="bar"><div id="bar-fill"></div></div>
+      <div class="times muted small"><span id="t-now">0:00</span><span id="t-total">0:00</span></div>
+      <div class="controls">
+        <button id="b-prev" aria-label="Previous card">⏮</button>
+        <button id="b-play" class="big" aria-label="Play">▶</button>
+        <button id="b-next" aria-label="Next card">⏭</button>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="o-loop" checked> Loop playlist</label>
+        <label><input type="checkbox" id="o-hold"> Repeat this card</label>
+        <label>Speed
+          <select id="o-rate">
+            <option value="0.8">0.8×</option>
+            <option value="0.9">0.9×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.1">1.1×</option>
+            <option value="1.25">1.25×</option>
+          </select>
+        </label>
+        <label>Stop after
+          <select id="o-sleep">
+            <option value="0" selected>never</option>
+            <option value="10">10 min</option>
+            <option value="20">20 min</option>
+            <option value="30">30 min</option>
+            <option value="45">45 min</option>
+            <option value="60">60 min</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- Words -->
+  <section id="tab-words" class="tab">
+    <p class="hint small">Tap a word to play it.</p>
+    <ol id="wordlist"></ol>
+  </section>
+
+  <!-- Playlists -->
+  <section id="tab-library" class="tab">
+    <label class="btn primary" for="file">Import from Files</label>
+    <input type="file" id="file" multiple hidden>
+    <p class="hint small">Pick the <b>.mp3</b> and its <b>.json</b> together (tap Select in the picker). The playlist is saved on this phone and plays offline.</p>
+    <ul id="lib"></ul>
+    <p id="storage" class="muted small"></p>
+  </section>
+</main>
+
+<audio id="audio" preload="auto" playsinline></audio>
+<div id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

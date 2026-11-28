@@ -1,0 +1,75 @@
+:root {
+  --bg: #14161a; --panel: #1d2026; --line: #2c3038; --text: #f4f1ea;
+  --muted: #9aa0aa; --accent: #f2b84b; --accent-ink: #1a1408; --danger: #e06c6c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body {
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  padding: env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 24px);
+  -webkit-tap-highlight-color: transparent;
+}
+header { position: sticky; top: 0; background: var(--bg); padding: 12px 0 8px; z-index: 2; }
+h1 { margin: 0 0 8px; font-size: 22px; letter-spacing: .05em; }
+nav { display: flex; gap: 6px; }
+nav button {
+  flex: 1; padding: 9px 0; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--panel); color: var(--muted); font-size: 15px;
+}
+nav button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+button, select, .btn { font: inherit; }
+.tab { display: none; padding-top: 12px; }
+.tab.on { display: block; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.hint { color: var(--muted); }
+#card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+  padding: 20px 18px; min-height: 260px; text-align: center;
+}
+#card p { margin: 6px 0; }
+.word { font-size: 44px; font-weight: 700; line-height: 1.2; margin-top: 10px !important; }
+.reading { font-size: 20px; color: var(--accent); }
+.meaning { font-size: 18px; }
+.sentence { font-size: 20px; margin-top: 16px !important; }
+.sentence b { color: var(--accent); }
+#bar { height: 6px; background: var(--line); border-radius: 3px; margin-top: 18px; overflow: hidden; }
+#bar-fill { height: 100%; width: 0; background: var(--accent); }
+.times { display: flex; justify-content: space-between; margin-top: 4px; }
+.controls { display: flex; justify-content: center; align-items: center; gap: 22px; margin: 12px 0 18px; }
+.controls button {
+  width: 60px; height: 60px; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--panel); color: var(--text); font-size: 22px;
+}
+.controls button.big { width: 84px; height: 84px; background: var(--accent); color: var(--accent-ink); border: 0; font-size: 32px; }
+.toggles { display: grid; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.toggles label { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.toggles input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--accent); }
+select { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+#wordlist { padding: 0; margin: 0; list-style: none; }
+#wordlist li {
+  padding: 12px 14px; border: 1px solid var(--line); background: var(--panel);
+  border-radius: 12px; margin-bottom: 8px;
+}
+#wordlist li.now { border-color: var(--accent); }
+#wordlist .w { font-size: 22px; font-weight: 600; }
+#wordlist .r { color: var(--accent); margin-left: 8px; }
+#wordlist .m { color: var(--muted); font-size: 14px; }
+.btn { display: block; text-align: center; padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border: 0; font-weight: 600; }
+#lib { list-style: none; padding: 0; }
+#lib li {
+  display: flex; align-items: center; gap: 10px; padding: 12px 14px; margin-bottom: 8px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+}
+#lib li.now { border-color: var(--accent); }
+#lib .info { flex: 1; min-width: 0; }
+#lib .info b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#lib button { background: none; border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 6px 10px; }
+#lib button.del { color: var(--danger); }
+#toast {
+  position: fixed; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 16px);
+  background: var(--text); color: var(--bg); padding: 12px 14px; border-radius: 12px; text-align: center;
+}
+#wordlist b { color: var(--accent); }
