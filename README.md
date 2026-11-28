@@ -77,3 +77,7 @@ You also need ffmpeg (`winget install ffmpeg`).
 - `kikinagashi/web.py` and `static/index.html`: the local web page
 
 The card-loading and audio code does not depend on the web page, so a phone app can reuse it later.
+
+## iPhone app
+
+The `mobile/` folder is the iPhone version: a home screen web app that plays the playlists from `exports\`, plus an iOS Shortcut for looking up and saving words you see in other apps. It is published at https://warrrruinseason-ctrl.github.io/kikinagashi/ . Setup steps are in [mobile/IPHONE-SETUP.md](mobile/IPHONE-SETUP.md).
