@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聞き流し</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --text: #1f2328; --muted: #6b7078; --line: #e3e1dc;
+    --accent: #c0392b; --accent-soft: #fbeae8; --ok: #2e7d4f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16181b; --card: #1f2226; --text: #e8e6e3; --muted: #9aa0a6; --line: #33373c;
+            --accent: #e8665a; --accent-soft: #3a2422; --ok: #5fbf86; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 system-ui, "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; }
+  header { padding: 18px 20px 6px; max-width: 1100px; margin: 0 auto; }
+  header h1 { margin: 0; font-size: 26px; letter-spacing: .04em; }
+  header p { margin: 2px 0 0; color: var(--muted); }
+  main { max-width: 1100px; margin: 0 auto; padding: 10px 16px 40px;
+         display: grid; grid-template-columns: 360px 1fr; gap: 16px; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  section + section { margin-top: 16px; }
+  h2 { font-size: 15px; margin: 0 0 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  label { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  input[type=number] { width: 64px; }
+  input, select, button { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line);
+                          border-radius: 6px; padding: 4px 6px; }
+  input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--accent); }
+  #decks { max-height: 260px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+  #decks label { margin: 2px 0; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 6px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .parts td { white-space: nowrap; }
+  .parts select { max-width: 150px; }
+  button.primary { background: var(--accent); color: #fff; border: none; padding: 10px 18px; font-weight: 600;
+                   border-radius: 8px; cursor: pointer; }
+  button.primary:disabled { opacity: .55; cursor: default; }
+  progress { width: 100%; height: 10px; accent-color: var(--accent); }
+  #status { color: var(--muted); min-height: 1.5em; }
+  #status.error { color: var(--accent); }
+  audio { width: 100%; margin-top: 6px; }
+  #now { min-height: 110px; padding: 14px; margin-top: 10px; border-radius: 8px; background: var(--accent-soft);
+         text-align: center; }
+  #now .w { font-size: 34px; font-weight: 700; }
+  #now .r { color: var(--muted); }
+  #now .s { font-size: 20px; margin-top: 6px; }
+  #now .m { color: var(--muted); }
+  b.t { color: var(--accent); }
+  #list tr { cursor: pointer; }
+  #list tr.on { background: var(--accent-soft); }
+  #list .w { font-size: 18px; font-weight: 600; white-space: nowrap; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .note { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>聞き流し</h1>
+  <p>Anki vocab → one hands-free listening MP3</p>
+</header>
+<main>
+  <div>
+    <section>
+      <h2>Decks</h2>
+      <div id="decks"><span class="muted">Loading decks from Anki…</span></div>
+      <p class="note">Subdecks are included.</p>
+    </section>
+    <section>
+      <h2>Cards</h2>
+      <label>Which cards
+        <select id="filter">
+          <option value="all">All cards</option>
+          <option value="recent">Added in the last N days</option>
+          <option value="due">Due today</option>
+        </select>
+      </label>
+      <label id="daysRow">Days <input type="number" id="days" min="1" max="3650"></label>
+      <label>Max cards <input type="number" id="max_cards" min="1" max="1000"></label>
+      <label>Order
+        <select id="order"><option value="newest">Newest first</option><option value="shuffle">Shuffled</option></select>
+      </label>
+    </section>
+    <section>
+      <h2>Timing</h2>
+      <label>Speed
+        <select id="speed">
+          <option value="-20">-20% (slowest)</option><option value="-15">-15%</option><option value="-10">-10%</option>
+          <option value="-5">-5%</option><option value="0">Normal</option><option value="5">+5%</option>
+          <option value="10">+10%</option>
+        </select>
+      </label>
+      <label>Gap between cards (s) <input type="number" id="card_gap" step="0.5" min="0" max="15"></label>
+      <label>Repeat whole playlist in MP3 <input type="number" id="playlist_repeats" min="1" max="20"> times</label>
+      <label><input type="checkbox" id="word_from_kana"> Read the word from its kana reading</label>
+      <p class="note">Turn this on if a voice misreads a kanji word on its own.</p>
+    </section>
+  </div>
+
+  <div>
+    <section>
+      <h2>What each card plays</h2>
+      <table class="parts">
+        <thead><tr><th>Part</th><th>On</th><th>Times</th><th>Voice</th><th>Pause between (s)</th><th>Pause after (s)</th></tr></thead>
+        <tbody id="parts"></tbody>
+      </table>
+      <p class="note">Plays top to bottom for every card, then the gap. Default: word, 1.5 s, word, meaning, 1 s, sentence, 1.5 s, word.</p>
+      <div class="row" style="margin-top:12px">
+        <button class="primary" id="buildBtn">Build playlist</button>
+        <button id="saveBtn">Save settings</button>
+        <select id="history"><option value="">Previous playlists…</option></select>
+      </div>
+      <div style="margin-top:10px"><progress id="prog" value="0" max="1" hidden></progress></div>
+      <div id="status"></div>
+    </section>
+
+    <section>
+      <h2>Player</h2>
+      <div class="row">
+        <strong id="plName" style="flex:1">No playlist yet</strong>
+        <label style="margin:0"><input type="checkbox" id="loop"> Loop</label>
+        <a id="dl" class="muted" hidden>Download MP3</a>
+      </div>
+      <audio id="audio" controls preload="metadata"></audio>
+      <div id="now"><span class="muted">The current word and sentence show here while it plays.</span></div>
+    </section>
+
+    <section>
+      <h2>Words in this playlist</h2>
+      <table><thead><tr><th>Word</th><th>Meaning</th><th>Sentence</th></tr></thead><tbody id="list"></tbody></table>
+    </section>
+  </div>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let settings = null, voices = {}, timeline = [], current = -1;
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function markTarget(sentence, target) {
+  const s = esc(sentence);
+  if (!target) return s;
+  const t = esc(target), i = s.indexOf(t);
+  return i < 0 ? s : s.slice(0, i) + '<b class="t">' + t + "</b>" + s.slice(i + t.length);
+}
+function fmtTime(sec) { const m = Math.floor(sec / 60), s = Math.round(sec % 60); return `${m}:${String(s).padStart(2, "0")}`; }
+
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+
+function renderParts() {
+  const opts = Object.entries(voices).map(([v, n]) => `<option value="${v}">${esc(n)}</option>`).join("");
+  $("parts").innerHTML = settings.parts.map((p, i) => `
+    <tr>
+      <td>${esc(p.label)}</td>
+      <td><input type="checkbox" data-i="${i}" data-k="enabled" ${p.enabled ? "checked" : ""}></td>
+      <td><input type="number" min="1" max="10" data-i="${i}" data-k="repeats" value="${p.repeats}"></td>
+      <td><select data-i="${i}" data-k="voice">${opts}</select></td>
+      <td><input type="number" step="0.5" min="0" max="10" data-i="${i}" data-k="pause_between" value="${p.pause_between}"></td>
+      <td><input type="number" step="0.5" min="0" max="10" data-i="${i}" data-k="pause_after" value="${p.pause_after}"></td>
+    </tr>`).join("");
+  $("parts").querySelectorAll("select").forEach((el) => (el.value = settings.parts[el.dataset.i].voice));
+}
+
+const FIELDS = ["filter", "days", "max_cards", "order", "speed", "card_gap", "playlist_repeats"];
+function fillForm() {
+  FIELDS.forEach((k) => ($(k).value = settings[k]));
+  $("word_from_kana").checked = settings.word_from_kana;
+  $("loop").checked = settings.loop;
+  $("audio").loop = settings.loop;
+  $("daysRow").style.display = settings.filter === "recent" ? "" : "none";
+  renderParts();
+}
+function readForm() {
+  const s = structuredClone(settings);
+  FIELDS.forEach((k) => (s[k] = ["filter", "order"].includes(k) ? $(k).value : Number($(k).value)));
+  s.word_from_kana = $("word_from_kana").checked;
+  s.loop = $("loop").checked;
+  s.decks = [...document.querySelectorAll("#decks input:checked")].map((el) => el.value);
+  $("parts").querySelectorAll("[data-k]").forEach((el) => {
+    const p = s.parts[el.dataset.i], k = el.dataset.k;
+    p[k] = el.type === "checkbox" ? el.checked : el.type === "number" ? Number(el.value) : el.value;
+  });
+  return s;
+}
+
+async function loadDecks() {
+  try {
+    const {decks} = await api("/api/decks");
+    $("decks").innerHTML = decks.map((d) => {
+      const depth = d.split("::").length - 1, name = d.split("::").pop();
+      return `<label style="padding-left:${depth * 16}px"><input type="checkbox" value="${esc(d)}" ${settings.decks.includes(d) ? "checked" : ""}> ${esc(name)}</label>`;
+    }).join("");
+  } catch (e) {
+    $("decks").innerHTML = `<span class="muted">${esc(e.message)}</span> <button id="retry">Retry</button>`;
+    $("retry").onclick = loadDecks;
+  }
+}
+
+async function loadHistory() {
+  const {playlists} = await api("/api/playlists");
+  $("history").innerHTML = '<option value="">Previous playlists…</option>' +
+    playlists.map((p) => `<option value="${esc(p.name)}">${esc(p.name)} · ${p.cards} words · ${fmtTime(p.duration)}</option>`).join("");
+}
+
+function showPlaylist(m) {
+  timeline = m.timeline || []; current = -1;
+  $("plName").textContent = `${m.name} · ${m.cards.length} words · ${fmtTime(m.duration)}`;
+  const url = "/exports/" + encodeURIComponent(m.mp3);
+  $("audio").src = url;
+  $("dl").href = url; $("dl").download = m.mp3; $("dl").hidden = false;
+  const firstAt = {};
+  timeline.forEach((e, i) => { if (!(e.note_id in firstAt)) firstAt[e.note_id] = i; });
+  $("list").innerHTML = m.cards.map((c) => `
+    <tr data-t="${timeline[firstAt[c.note_id]]?.start ?? 0}" data-n="${c.note_id}">
+      <td><div class="w">${esc(c.word)}</div><div class="muted">${esc(c.reading !== c.word ? c.reading : "")}</div></td>
+      <td>${esc(c.meaning)}</td>
+      <td>${markTarget(c.sentence, c.target)}</td>
+    </tr>`).join("");
+  $("list").querySelectorAll("tr").forEach((tr) => tr.onclick = () => { $("audio").currentTime = Number(tr.dataset.t); $("audio").play(); });
+  $("now").innerHTML = '<span class="muted">Press play.</span>';
+}
+
+$("audio").addEventListener("timeupdate", () => {
+  const t = $("audio").currentTime;
+  let i = timeline.findIndex((e, k) => t >= e.start && t < (timeline[k + 1]?.start ?? Infinity));
+  if (i === current) return;
+  current = i;
+  const e = timeline[i];
+  if (!e) return;
+  $("now").innerHTML = `<div class="w">${esc(e.word)}</div>
+    <div class="r">${esc(e.reading !== e.word ? e.reading : "")}</div>
+    <div class="s">${markTarget(e.sentence, e.target)}</div>
+    <div class="m">${esc(e.meaning)}</div>`;
+  $("list").querySelectorAll("tr").forEach((tr) => tr.classList.toggle("on", tr.dataset.n == e.note_id));
+});
+
+$("loop").onchange = () => { $("audio").loop = $("loop").checked; };
+$("filter").onchange = () => { $("daysRow").style.display = $("filter").value === "recent" ? "" : "none"; };
+$("history").onchange = async () => { if ($("history").value) showPlaylist(await api("/api/playlists/" + encodeURIComponent($("history").value))); };
+$("saveBtn").onclick = async () => {
+  settings = (await api("/api/settings", readForm())).settings;
+  $("status").className = ""; $("status").textContent = "Settings saved.";
+};
+
+$("buildBtn").onclick = async () => {
+  const s = readForm();
+  if (!s.decks.length) { $("status").className = "error"; $("status").textContent = "Pick at least one deck."; return; }
+  $("buildBtn").disabled = true; $("prog").hidden = false; $("status").className = "";
+  try {
+    await api("/api/build", s);
+    settings = s;
+    while (true) {
+      await new Promise((r) => setTimeout(r, 500));
+      const j = await api("/api/status");
+      $("prog").max = j.total || 1; $("prog").value = j.done || 0;
+      $("status").textContent = `${j.stage || ""} ${j.total > 1 ? `(${j.done}/${j.total})` : ""}`;
+      if (j.state === "done") {
+        $("status").textContent = `Done. Saved to exports\\${j.result.mp3} (also in OneDrive).`;
+        showPlaylist(j.result); loadHistory(); break;
+      }
+      if (j.state === "error") throw new Error(j.error);
+    }
+  } catch (e) {
+    $("status").className = "error"; $("status").textContent = e.message;
+  } finally {
+    $("buildBtn").disabled = false; $("prog").hidden = true;
+  }
+};
+
+(async () => {
+  const j = await api("/api/settings");
+  settings = j.settings; voices = j.voices;
+  fillForm();
+  await loadDecks();
+  await loadHistory();
+})();
+</script>
+</body>
+</html>
