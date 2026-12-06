@@ -81,3 +81,5 @@ The card-loading and audio code does not depend on the web page, so a phone app 
 ## iPhone app
 
 The `mobile/` folder is the iPhone version: a home screen web app that plays the playlists from `exports\`, plus an iOS Shortcut for looking up and saving words you see in other apps. It is published at https://warrrruinseason-ctrl.github.io/kikinagashi/ . Setup steps are in [mobile/IPHONE-SETUP.md](mobile/IPHONE-SETUP.md).
+
+The app's **Random** tab needs no PC: it adds random words from a built-in list to a playlist that plays on loop. The list is `tools/vocab.tsv`. After you edit it, run `.venv\Scripts\python -X utf8 tools\build_vocab.py` to record the voices again into `mobile/vocab/`.

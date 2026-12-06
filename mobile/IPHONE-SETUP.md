@@ -17,7 +17,20 @@ You need no Mac and no paid Apple account.
 2. Tap the **Share** button, then **Add to Home Screen**, then **Add**.
 3. Open **聞き流し** from your home screen. It opens full screen like a normal app.
 
-### Add a playlist
+### Listen to random words (no PC needed)
+
+1. In the app, tap **Random**.
+2. Pick a **Level** (Easy, Medium, Hard or all) and **How many**, then tap **Add random words**.
+3. Tap **▶** on the Listen page. For each word you hear the word twice, its English meaning, and the word again. The list plays on loop.
+
+- Tap **Add random words** again at any time to add more to the same list.
+- In **Words**, tap **✕** on a word you already know. It leaves the list and is not picked again.
+- **Shuffle the order** mixes the list. **Start a new list** replaces it with new words.
+- Turn **Say the English meaning** off to hear Japanese only.
+
+The app downloads its 340 words (about 3 MB) the first time you add some. After that, adding words works offline.
+
+### Add a playlist from the PC
 
 1. On the PC, build a playlist as usual. It lands in `OneDrive › Documents › Claude › Cluade Code › Kikinageshi › exports`.
 2. In the app, tap **Playlists**, then **Import from Files**.

@@ -1,0 +1,343 @@
+# Built-in words for the phone app's Random tab.
+# Columns (tab-separated): level, word, reading, meaning, optional text for the voice to read instead of the word.
+# Levels: 1 = easy, 2 = medium, 3 = hard. After editing, run: python tools/build_vocab.py
+1	食べる	たべる	to eat
+1	飲む	のむ	to drink
+1	見る	みる	to see, to watch
+1	聞く	きく	to listen, to ask
+1	話す	はなす	to speak
+1	読む	よむ	to read
+1	書く	かく	to write
+1	買う	かう	to buy
+1	売る	うる	to sell
+1	歩く	あるく	to walk
+1	走る	はしる	to run
+1	泳ぐ	およぐ	to swim
+1	寝る	ねる	to sleep
+1	起きる	おきる	to wake up
+1	座る	すわる	to sit
+1	立つ	たつ	to stand
+1	待つ	まつ	to wait
+1	持つ	もつ	to hold, to have
+1	使う	つかう	to use
+1	作る	つくる	to make
+1	働く	はたらく	to work
+1	休む	やすむ	to rest
+1	遊ぶ	あそぶ	to play
+1	教える	おしえる	to teach, to tell
+1	習う	ならう	to learn
+1	覚える	おぼえる	to remember, to memorize
+1	忘れる	わすれる	to forget
+1	始まる	はじまる	to begin
+1	終わる	おわる	to end
+1	閉める	しめる	to close
+1	帰る	かえる	to go home
+1	出かける	でかける	to go out
+1	借りる	かりる	to borrow
+1	貸す	かす	to lend
+1	返す	かえす	to give back
+1	洗う	あらう	to wash
+1	切る	きる	to cut
+1	送る	おくる	to send
+1	届く	とどく	to arrive, to reach
+1	答える	こたえる	to answer
+1	選ぶ	えらぶ	to choose
+1	決める	きめる	to decide
+1	探す	さがす	to look for
+1	見つける	みつける	to find
+1	手伝う	てつだう	to help
+1	困る	こまる	to be in trouble
+1	笑う	わらう	to laugh
+1	泣く	なく	to cry
+1	急ぐ	いそぐ	to hurry
+1	疲れる	つかれる	to get tired
+1	大きい	おおきい	big
+1	小さい	ちいさい	small
+1	新しい	あたらしい	new
+1	古い	ふるい	old
+1	高い	たかい	tall, expensive
+1	安い	やすい	cheap
+1	暑い	あつい	hot (weather)
+1	寒い	さむい	cold (weather)
+1	冷たい	つめたい	cold (to the touch)
+1	暖かい	あたたかい	warm
+1	忙しい	いそがしい	busy
+1	楽しい	たのしい	fun
+1	嬉しい	うれしい	happy, glad
+1	悲しい	かなしい	sad
+1	難しい	むずかしい	difficult
+1	優しい	やさしい	kind, gentle
+1	美味しい	おいしい	delicious
+1	面白い	おもしろい	interesting, funny
+1	危ない	あぶない	dangerous
+1	眠い	ねむい	sleepy
+1	痛い	いたい	painful
+1	強い	つよい	strong
+1	弱い	よわい	weak
+1	早い	はやい	early, fast
+1	遅い	おそい	late, slow
+1	近い	ちかい	near
+1	遠い	とおい	far
+1	明るい	あかるい	bright
+1	暗い	くらい	dark
+1	静か	しずか	quiet
+1	元気	げんき	healthy, energetic
+1	大丈夫	だいじょうぶ	all right, okay
+1	簡単	かんたん	easy, simple
+1	便利	べんり	convenient
+1	大切	たいせつ	important, precious
+1	友達	ともだち	friend
+1	家族	かぞく	family
+1	学校	がっこう	school
+1	先生	せんせい	teacher
+1	学生	がくせい	student
+1	仕事	しごと	work, job
+1	会社	かいしゃ	company
+1	電車	でんしゃ	train
+1	時間	じかん	time
+1	天気	てんき	weather
+1	料理	りょうり	cooking, a dish
+1	写真	しゃしん	photograph
+1	映画	えいが	movie
+1	音楽	おんがく	music
+1	病院	びょういん	hospital
+1	部屋	へや	room
+1	荷物	にもつ	luggage
+1	約束	やくそく	promise
+1	質問	しつもん	question
+1	練習	れんしゅう	practice
+1	旅行	りょこう	trip, travel
+1	買い物	かいもの	shopping
+1	誕生日	たんじょうび	birthday
+1	朝ご飯	あさごはん	breakfast
+1	財布	さいふ	wallet
+1	切符	きっぷ	ticket
+2	諦める	あきらめる	to give up
+2	謝る	あやまる	to apologize
+2	集める	あつめる	to collect
+2	驚く	おどろく	to be surprised
+2	落ち着く	おちつく	to calm down
+2	思い出す	おもいだす	to recall
+2	感じる	かんじる	to feel
+2	比べる	くらべる	to compare
+2	断る	ことわる	to refuse
+2	壊れる	こわれる	to break, to be broken
+2	叫ぶ	さけぶ	to shout
+2	誘う	さそう	to invite
+2	信じる	しんじる	to believe
+2	育てる	そだてる	to raise, to bring up
+2	助ける	たすける	to help, to save
+2	確かめる	たしかめる	to make sure
+2	頼む	たのむ	to ask a favor
+2	黙る	だまる	to be silent
+2	捕まえる	つかまえる	to catch
+2	伝える	つたえる	to convey, to tell
+2	続ける	つづける	to continue
+2	包む	つつむ	to wrap
+2	届ける	とどける	to deliver
+2	逃げる	にげる	to run away
+2	盗む	ぬすむ	to steal
+2	残る	のこる	to remain
+2	運ぶ	はこぶ	to carry
+2	離れる	はなれる	to move away, to separate
+2	拾う	ひろう	to pick up
+2	増える	ふえる	to increase
+2	減る	へる	to decrease
+2	守る	まもる	to protect
+2	迷う	まよう	to get lost, to hesitate
+2	迎える	むかえる	to welcome, to go to meet
+2	戻る	もどる	to return, to go back
+2	破る	やぶる	to tear, to break a promise
+2	許す	ゆるす	to forgive
+2	喜ぶ	よろこぶ	to be delighted
+2	別れる	わかれる	to part, to break up
+2	疑う	うたがう	to doubt
+2	隠す	かくす	to hide
+2	囲む	かこむ	to surround
+2	枯れる	かれる	to wither
+2	乾く	かわく	to get dry
+2	殴る	なぐる	to punch
+2	眺める	ながめる	to gaze at
+2	慣れる	なれる	to get used to
+2	握る	にぎる	to grip
+2	望む	のぞむ	to wish for
+2	震える	ふるえる	to tremble
+2	恥ずかしい	はずかしい	embarrassed
+2	懐かしい	なつかしい	nostalgic
+2	珍しい	めずらしい	rare, unusual
+2	悔しい	くやしい	frustrating, vexing
+2	怪しい	あやしい	suspicious
+2	厳しい	きびしい	strict
+2	詳しい	くわしい	detailed
+2	激しい	はげしい	intense, violent
+2	貧しい	まずしい	poor
+2	眩しい	まぶしい	dazzling
+2	羨ましい	うらやましい	envious
+2	苦しい	くるしい	painful, hard to bear
+2	恐ろしい	おそろしい	terrifying
+2	素晴らしい	すばらしい	wonderful
+2	正直	しょうじき	honest
+2	複雑	ふくざつ	complicated
+2	安全	あんぜん	safe
+2	危険	きけん	danger
+2	自由	じゆう	freedom
+2	平和	へいわ	peace
+2	残念	ざんねん	regrettable, too bad
+2	不安	ふあん	anxiety, uneasy
+2	心配	しんぱい	worry
+2	失敗	しっぱい	failure
+2	成功	せいこう	success
+2	経験	けいけん	experience
+2	関係	かんけい	relationship, connection
+2	理由	りゆう	reason
+2	原因	げんいん	cause
+2	結果	けっか	result
+2	目的	もくてき	purpose
+2	方法	ほうほう	method
+2	意味	いみ	meaning
+2	気持ち	きもち	feeling
+2	性格	せいかく	personality
+2	秘密	ひみつ	secret
+2	冗談	じょうだん	joke
+2	噂	うわさ	rumor
+2	嘘	うそ	lie
+2	夢	ゆめ	dream
+2	命	いのち	life
+2	涙	なみだ	tears
+2	笑顔	えがお	smile
+2	味方	みかた	ally
+2	敵	てき	enemy
+2	相手	あいて	opponent, the other person
+2	仲間	なかま	companion, comrade
+2	犯人	はんにん	culprit, criminal
+2	事件	じけん	incident, case
+2	事故	じこ	accident
+2	準備	じゅんび	preparation
+2	連絡	れんらく	contact, getting in touch
+2	相談	そうだん	consultation
+2	説明	せつめい	explanation
+2	我慢	がまん	patience, enduring
+2	遠慮	えんりょ	restraint, holding back
+2	応援	おうえん	support, cheering
+2	感謝	かんしゃ	gratitude
+2	緊張	きんちょう	nervousness, tension
+2	覚悟	かくご	resolve, readiness
+2	勝負	しょうぶ	match, showdown
+2	普通	ふつう	normal, ordinary
+2	突然	とつぜん	suddenly
+2	絶対	ぜったい	absolutely
+3	憧れる	あこがれる	to admire, to long for
+3	焦る	あせる	to panic, to be in a hurry
+3	操る	あやつる	to manipulate
+3	奪う	うばう	to snatch away
+3	裏切る	うらぎる	to betray
+3	補う	おぎなう	to compensate for
+3	襲う	おそう	to attack
+3	抱える	かかえる	to hold in one's arms, to have a problem
+3	輝く	かがやく	to shine
+3	稼ぐ	かせぐ	to earn
+3	傾く	かたむく	to lean, to tilt
+3	庇う	かばう	to cover for, to protect someone
+3	鍛える	きたえる	to train, to forge
+3	崩れる	くずれる	to collapse
+3	悔やむ	くやむ	to regret
+3	志す	こころざす	to aspire
+3	拒む	こばむ	to refuse, to reject
+3	遡る	さかのぼる	to go back in time
+3	逆らう	さからう	to defy
+3	悟る	さとる	to realize, to perceive
+3	縛る	しばる	to tie up
+3	背負う	せおう	to carry on one's back
+3	耐える	たえる	to endure
+3	企む	たくらむ	to scheme
+3	漂う	ただよう	to drift
+3	躊躇う	ためらう	to hesitate
+3	誓う	ちかう	to swear, to vow
+3	費やす	ついやす	to spend
+3	貫く	つらぬく	to pierce, to stick to
+3	嘆く	なげく	to lament
+3	睨む	にらむ	to glare at
+3	狙う	ねらう	to aim at
+3	罵る	ののしる	to curse at
+3	励ます	はげます	to encourage
+3	阻む	はばむ	to obstruct
+3	潜む	ひそむ	to lurk
+3	響く	ひびく	to echo, to resonate
+3	塞ぐ	ふさぐ	to block up
+3	蘇る	よみがえる	to come back to life
+3	滅びる	ほろびる	to perish
+3	導く	みちびく	to guide
+3	報いる	むくいる	to repay
+3	巡る	めぐる	to go around
+3	委ねる	ゆだねる	to entrust
+3	揺れる	ゆれる	to shake, to sway
+3	侮る	あなどる	to underestimate, to look down on
+3	欺く	あざむく	to deceive
+3	挑む	いどむ	to challenge
+3	潤う	うるおう	to be moistened
+3	覆う	おおう	to cover
+3	怯える	おびえる	to be frightened
+3	朽ちる	くちる	to rot
+3	覆す	くつがえす	to overturn
+3	妨げる	さまたげる	to hinder
+3	慕う	したう	to adore, to yearn for
+3	凌ぐ	しのぐ	to endure, to surpass
+3	廃れる	すたれる	to go out of use
+3	携わる	たずさわる	to be involved in
+3	償う	つぐなう	to atone
+3	募る	つのる	to grow stronger, to recruit
+3	唱える	となえる	to chant, to advocate
+3	懐く	なつく	to become attached to	なつく
+3	担う	になう	to bear, to shoulder
+3	覗く	のぞく	to peek
+3	儚い	はかない	fleeting
+3	潔い	いさぎよい	gracious, honorable	いさぎよい
+3	著しい	いちじるしい	remarkable
+3	卑しい	いやしい	vulgar, lowly
+3	愚か	おろか	foolish
+3	厄介	やっかい	troublesome
+3	曖昧	あいまい	vague
+3	鮮やか	あざやか	vivid
+3	穏やか	おだやか	calm, gentle
+3	爽やか	さわやか	refreshing
+3	朗らか	ほがらか	cheerful
+3	大袈裟	おおげさ	exaggerated
+3	生意気	なまいき	cheeky
+3	無邪気	むじゃき	innocent
+3	臆病	おくびょう	cowardly
+3	頑固	がんこ	stubborn
+3	冷静	れいせい	calm, composed
+3	残酷	ざんこく	cruel
+3	絶望	ぜつぼう	despair
+3	希望	きぼう	hope
+3	孤独	こどく	loneliness
+3	後悔	こうかい	regret
+3	復讐	ふくしゅう	revenge
+3	犠牲	ぎせい	sacrifice
+3	運命	うんめい	fate
+3	宿命	しゅくめい	destiny
+3	奇跡	きせき	miracle
+3	呪い	のろい	curse	のろい
+3	幻	まぼろし	illusion
+3	魂	たましい	soul
+3	絆	きずな	bond
+3	誇り	ほこり	pride
+3	屈辱	くつじょく	humiliation
+3	憎しみ	にくしみ	hatred
+3	裏切り者	うらぎりもの	traitor
+3	化け物	ばけもの	monster
+3	英雄	えいゆう	hero
+3	覚醒	かくせい	awakening
+3	封印	ふういん	seal
+3	結界	けっかい	barrier
+3	継承	けいしょう	succession, inheritance
+3	陰謀	いんぼう	conspiracy
+3	矛盾	むじゅん	contradiction
+3	葛藤	かっとう	inner conflict
+3	憂鬱	ゆううつ	gloom, depression
+3	油断	ゆだん	carelessness, letting one's guard down
+3	容赦	ようしゃ	mercy
+3	執念	しゅうねん	obsession, tenacity
+3	本音	ほんね	true feelings
+3	建前	たてまえ	public stance
+3	微妙	びみょう	subtle, iffy

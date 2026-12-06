@@ -1,5 +1,5 @@
-// 聞き流し iPhone player. Plays playlists exported by the PC app (mp3 + json timeline),
-// stored offline in IndexedDB.
+// 聞き流し iPhone player. Plays playlists exported by the PC app (mp3 + json timeline) and the
+// "Random words" playlist made on the phone, all stored offline in IndexedDB.
 'use strict';
 
 const $ = id => document.getElementById(id);
@@ -94,16 +94,17 @@ async function renderLibrary() {
   for (const p of list) {
     const li = document.createElement('li');
     if (current && current.name === p.name) li.className = 'now';
-    const n = (p.meta.timeline || p.meta.cards || []).length;
+    const n = (p.random ? p.words : p.meta.timeline || p.meta.cards || []).length;
     const shows = [...new Set((p.meta.decks || []).map(showName))].join(', ');
     li.innerHTML = `<div class="info"><b>${esc(p.name)}</b><span class="muted small">${n} words · ${fmt(p.meta.duration)}${shows ? ' · ' + esc(shows) : ''}</span></div>
       <button class="play">Play</button><button class="del">Delete</button>`;
     li.querySelector('.play').onclick = async () => { await load(p.name); switchTab('play'); audio.play(); };
     li.querySelector('.del').onclick = async () => {
-      if (!confirm(`Delete “${p.name}” from this phone? (The file in OneDrive stays.)`)) return;
+      if (!confirm(`Delete “${p.name}” from this phone?${p.random ? '' : ' (The file in OneDrive stays.)'}`)) return;
       await delPlaylist(p.name);
       if (current && current.name === p.name) unload();
       renderLibrary();
+      renderRandom();
     };
     ul.appendChild(li);
   }
@@ -129,8 +130,10 @@ async function load(name) {
   const p = await getPlaylist(name);
   if (!p) return false;
   if (current) URL.revokeObjectURL(current.url);
-  current = { name, meta: p.meta, url: URL.createObjectURL(p.audio) };
-  timeline = (p.meta.timeline || []).slice().sort((a, b) => a.start - b.start);
+  const made = p.random ? compose(p) : null;
+  const meta = made ? made.meta : p.meta;
+  current = { name, meta, url: URL.createObjectURL(made ? made.blob : p.audio), random: !!p.random };
+  timeline = (meta.timeline || []).slice().sort((a, b) => a.start - b.start);
   cardIdx = -1;
   audio.src = current.url;
   audio.loop = $('o-loop').checked;
@@ -249,9 +252,194 @@ function renderWords() {
     li.innerHTML = `<span class="w">${esc(c.word)}</span>${c.reading && c.reading !== c.word ? `<span class="r">${esc(c.reading)}</span>` : ''}
       <div class="m">${esc(c.meaning)}</div><div class="small">${sentenceHTML(c.sentence, c.target)}</div>`;
     li.onclick = () => { seekCard(i); audio.play(); switchTab('play'); };
+    if (current.random) {
+      const b = document.createElement('button');
+      b.className = 'drop'; b.textContent = '✕'; b.setAttribute('aria-label', `Drop ${c.word}`);
+      b.onclick = e => { e.stopPropagation(); dropWord(c.id); };
+      li.appendChild(b);
+    }
     ol.appendChild(li);
   });
   if (!timeline.length) ol.innerHTML = '<li class="muted">No word list for this playlist.</li>';
+}
+
+// ---------- random words ----------
+// The word pack (vocab/words.json + one .bin of voice clips) is downloaded once and kept on the
+// phone. A random playlist stores its own clips, so it plays and can be edited offline. Its audio
+// is not stored: compose() joins the clips and silence into one MP3 each time it is loaded.
+const RANDOM = 'Random words';
+const PAUSE = { repeat: 1.2, before_en: 0.8, after_en: 1.0, card: 2.0 };  // seconds
+let vocab = null;         // { index, pack }
+let randomBusy = false;
+
+async function loadVocab() {
+  if (vocab) return vocab;
+  const cache = 'caches' in window ? await caches.open('kk-vocab').catch(() => null) : null;
+  const get = async (url, fresh) => {
+    if (!fresh && cache) { const hit = await cache.match(url); if (hit) return hit; }
+    let res = null;
+    try { res = await fetch(url, fresh ? { cache: 'no-cache' } : {}); } catch {}
+    if (res && res.ok) { if (cache) cache.put(url, res.clone()).catch(() => {}); return res; }
+    const old = cache && await cache.match(url);
+    if (old) return old;
+    throw new Error('offline');
+  };
+  const index = await (await get('vocab/words.json', true)).json();
+  const pack = await (await get('vocab/' + index.pack, false)).arrayBuffer();
+  if (cache) {  // drop packs from older versions of the word list
+    for (const req of await cache.keys()) {
+      if (/pack-[^/]*\.bin$/.test(req.url) && !req.url.endsWith('/' + index.pack)) cache.delete(req);
+    }
+  }
+  vocab = { index, pack };
+  return vocab;
+}
+
+function compose(p) {
+  const bps = p.bytes_per_sec, frame = new Uint8Array(p.silence);
+  const parts = [], tl = [];
+  let bytes = 0;
+  const add = buf => { parts.push(buf); bytes += buf.byteLength; };
+  const pause = sec => {
+    const n = Math.round(sec * bps / frame.length), out = new Uint8Array(n * frame.length);
+    for (let i = 0; i < n; i++) out.set(frame, i * frame.length);
+    add(out);
+  };
+  for (const w of p.words) {
+    const start = bytes / bps;
+    add(w.jp); pause(PAUSE.repeat); add(w.jp);
+    if (p.say_en) { pause(PAUSE.before_en); add(w.en); pause(PAUSE.after_en); add(w.jp); }
+    tl.push({ id: w.id, start, end: bytes / bps, word: w.word, reading: w.reading, meaning: w.meaning,
+      sentence: '', target: '', deck: RANDOM });
+    pause(PAUSE.card);
+  }
+  return { blob: new Blob(parts, { type: 'audio/mpeg' }),
+    meta: { name: p.name, timeline: tl, duration: bytes / bps, decks: [] } };
+}
+
+async function saveRandom(p) {
+  p.meta = { name: RANDOM, duration: compose(p).meta.duration, decks: [] };
+  await putPlaylist(p);
+}
+
+// Load the changed list again. If it was on screen, stay on the same word and keep playing.
+async function reloadRandom(keepId) {
+  const showing = current && current.random;
+  const wasPlaying = showing && !audio.paused;
+  const id = keepId !== undefined ? keepId : (showing && timeline[cardIdx] ? timeline[cardIdx].id : null);
+  const offset = showing && timeline[cardIdx] && timeline[cardIdx].id === id ? audio.currentTime - timeline[cardIdx].start : 0;
+  await load(RANDOM);
+  const i = timeline.findIndex(c => c.id === id);
+  if (i >= 0) {
+    const t = timeline[i].start + Math.max(0, offset);
+    showCard(i);
+    audio.addEventListener('loadedmetadata', () => { audio.currentTime = t; }, { once: true });
+  }
+  if (wasPlaying) audio.play().catch(() => {});
+  renderRandom();
+}
+
+async function addRandom(fresh) {
+  if (randomBusy) return;
+  randomBusy = true;
+  $('r-add').disabled = $('r-new').disabled = true;
+  try {
+    $('r-status').textContent = 'Getting the words…';
+    const { index, pack } = await loadVocab();
+    const old = fresh ? null : await getPlaylist(RANDOM);
+    const p = old || { name: RANDOM, random: true, words: [], added: Date.now() };
+    const level = +$('r-level').value, want = +$('r-count').value;
+    const skip = new Set([...p.words.map(w => w.id), ...store.get('dropped', [])]);
+    const pool = index.words.filter(w => !skip.has(w.id) && (!level || w.lv === level));
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    const picked = pool.slice(0, want);
+    if (!picked.length) { toast('No new words left at this level.'); return; }
+    for (const w of picked) {
+      p.words.push({ id: w.id, word: w.w, reading: w.r, meaning: w.m, level: w.lv,
+        jp: pack.slice(w.a[0], w.a[0] + w.a[1]), en: pack.slice(w.a[2], w.a[2] + w.a[3]) });
+    }
+    p.bytes_per_sec = index.bytes_per_sec;
+    p.silence = Uint8Array.from(atob(index.silence), c => c.charCodeAt(0)).buffer;
+    p.say_en = $('r-en').checked;
+    await saveRandom(p);
+    const wasShowing = current && current.random && !fresh;
+    await reloadRandom(wasShowing ? undefined : picked[0].id);
+    toast(picked.length < want ? `Added ${picked.length} words. That is all that was left.` : `Added ${picked.length} words`);
+    if (!wasShowing || audio.paused) switchTab('play');
+  } catch (e) {
+    toast(e.message === 'offline' ? 'Getting new words needs internet the first time.' : 'Couldn’t add words. Try again.', 4000);
+  } finally {
+    randomBusy = false;
+    $('r-add').disabled = $('r-new').disabled = false;
+    renderRandom();
+  }
+}
+
+async function changeRandom(change) {
+  const p = await getPlaylist(RANDOM);
+  if (!p) return;
+  const keep = change(p);
+  if (!p.words.length) {
+    await delPlaylist(RANDOM);
+    if (current && current.random) unload();
+    renderLibrary(); renderRandom();
+    return;
+  }
+  await saveRandom(p);
+  if (current && current.random) await reloadRandom(keep); else { renderLibrary(); renderRandom(); }
+}
+
+function dropWord(id) {
+  store.set('dropped', [...new Set([...store.get('dropped', []), id])]);
+  return changeRandom(p => {
+    const i = p.words.findIndex(w => w.id === id);
+    if (i < 0) return undefined;
+    const playing = timeline[cardIdx] && timeline[cardIdx].id === id;
+    p.words.splice(i, 1);
+    return playing && p.words.length ? p.words[i % p.words.length].id : undefined;
+  });
+}
+
+async function renderRandom() {
+  const p = await getPlaylist(RANDOM);
+  const dropped = store.get('dropped', []).length;
+  const n = p ? p.words.length : 0;
+  $('r-shuffle').hidden = n < 2;
+  $('r-new').hidden = !n;
+  $('r-restore').hidden = !dropped;
+  if (!randomBusy) {
+    $('r-status').textContent = (n ? `${n} words in your list.` : 'Your list is empty.') +
+      (dropped ? ` ${dropped} dropped.` : '');
+  }
+}
+
+$('r-add').onclick = () => addRandom(false);
+$('r-new').onclick = () => {
+  if (confirm('Replace your Random words list with new words?')) addRandom(true);
+};
+$('r-shuffle').onclick = () => changeRandom(p => {
+  for (let i = p.words.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [p.words[i], p.words[j]] = [p.words[j], p.words[i]];
+  }
+  toast('Shuffled');
+});
+$('r-restore').onclick = () => { store.set('dropped', []); renderRandom(); toast('Dropped words can be picked again'); };
+for (const id of ['r-level', 'r-count']) {
+  const el = $(id), saved = store.get('opt.' + id, null);
+  if (saved !== null) el.value = saved;
+  el.addEventListener('change', () => store.set('opt.' + id, el.value));
+}
+{
+  const el = $('r-en');
+  el.checked = store.get('opt.r-en', true);
+  el.addEventListener('change', () => {
+    store.set('opt.r-en', el.checked);
+    changeRandom(p => { p.say_en = el.checked; });
+  });
 }
 
 // ---------- tabs ----------
@@ -265,6 +453,7 @@ document.querySelectorAll('nav button').forEach(b => { b.onclick = () => switchT
 (async () => {
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   await renderLibrary();
+  renderRandom();
   const last = store.get('last', null);
   if (last && await load(last)) {
     const pos = store.get('pos', null);

@@ -19,6 +19,7 @@
   <nav>
     <button data-tab="play" class="on">Listen</button>
     <button data-tab="words">Words</button>
+    <button data-tab="random">Random</button>
     <button data-tab="library">Playlists</button>
   </nav>
 </header>
@@ -28,7 +29,8 @@
   <section id="tab-play" class="tab on">
     <div id="empty" class="hint">
       <p>No playlist yet.</p>
-      <p>Go to <b>Playlists</b> and tap <b>Import</b>. Pick the <b>.mp3</b> and the <b>.json</b> with the same name from OneDrive › Kikinageshi › exports.</p>
+      <p>Go to <b>Random</b> and tap <b>Add random words</b> to start listening right away.</p>
+      <p>Or go to <b>Playlists</b> and tap <b>Import</b>. Pick the <b>.mp3</b> and the <b>.json</b> with the same name from OneDrive › Kikinageshi › exports.</p>
     </div>
     <div id="player" hidden>
       <p id="pl-name" class="muted"></p>
@@ -77,6 +79,36 @@
   <section id="tab-words" class="tab">
     <p class="hint small">Tap a word to play it.</p>
     <ol id="wordlist"></ol>
+  </section>
+
+  <!-- Random -->
+  <section id="tab-random" class="tab">
+    <p class="hint small">Adds random Japanese words to a playlist called <b>Random words</b>. It plays on loop with the screen locked, and needs no PC.</p>
+    <div class="toggles">
+      <label>Level
+        <select id="r-level">
+          <option value="0" selected>All levels</option>
+          <option value="1">Easy</option>
+          <option value="2">Medium</option>
+          <option value="3">Hard</option>
+        </select>
+      </label>
+      <label>How many
+        <select id="r-count">
+          <option value="5">5 words</option>
+          <option value="10" selected>10 words</option>
+          <option value="20">20 words</option>
+          <option value="30">30 words</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="r-en" checked> Say the English meaning</label>
+    </div>
+    <button class="btn primary" id="r-add">Add random words</button>
+    <button class="btn" id="r-shuffle">Shuffle the order</button>
+    <button class="btn" id="r-new">Start a new list</button>
+    <p id="r-status" class="muted small"></p>
+    <p class="hint small">To drop a word you already know, go to <b>Words</b> and tap <b>✕</b>. Dropped words are not picked again.</p>
+    <button class="btn" id="r-restore" hidden>Bring back dropped words</button>
   </section>
 
   <!-- Playlists -->

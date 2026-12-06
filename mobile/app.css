@@ -4,6 +4,7 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { margin: 0; background: var(--bg); color: var(--text); }
 body {
   font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
@@ -14,7 +15,7 @@ header { position: sticky; top: 0; background: var(--bg); padding: 12px 0 8px; z
 h1 { margin: 0 0 8px; font-size: 22px; letter-spacing: .05em; }
 nav { display: flex; gap: 6px; }
 nav button {
-  flex: 1; padding: 9px 0; border-radius: 10px; border: 1px solid var(--line);
+  flex: 1 1 0; min-width: 0; padding: 9px 0; border-radius: 10px; border: 1px solid var(--line);
   background: var(--panel); color: var(--muted); font-size: 15px;
 }
 nav button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
@@ -53,10 +54,17 @@ select { background: var(--bg); color: var(--text); border: 1px solid var(--line
   border-radius: 12px; margin-bottom: 8px;
 }
 #wordlist li.now { border-color: var(--accent); }
+#wordlist li { position: relative; }
+#wordlist .drop {
+  position: absolute; top: 6px; right: 6px; width: 40px; height: 40px;
+  background: none; border: 0; color: var(--muted); font-size: 18px;
+}
 #wordlist .w { font-size: 22px; font-weight: 600; }
 #wordlist .r { color: var(--accent); margin-left: 8px; }
 #wordlist .m { color: var(--muted); font-size: 14px; }
 .btn { display: block; text-align: center; padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+button.btn { width: 100%; margin-top: 10px; }
+.btn:disabled { opacity: .5; }
 .btn.primary { background: var(--accent); color: var(--accent-ink); border: 0; font-weight: 600; }
 #lib { list-style: none; padding: 0; }
 #lib li {
